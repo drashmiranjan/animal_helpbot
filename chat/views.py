@@ -1,29 +1,26 @@
 from django.shortcuts import render
 from .forms import *
-import google.generativeai as genai
 from decouple import config
+from perplexity import Perplexity
 
-genai.configure(api_key=config("GEMINI_API_KEY"))
+client = Perplexity(api_key=config("PERPLEXITY_API_KEY"))
 
 def get_ai_response(image_path):
     try:
-        with open(image_path, "rb") as img_file:
-            image_bytes = img_file.read()
 
-        model = genai.GenerativeModel("gemini-1.5-flash")
+        prompt = f"This is an image of an injured animal. suggest me some animal medicine"
 
-        response = model.generate_content(
-            [
-                {"text": "This is an image of an injured animal. Give first aid advice."},
-                {"mime_type": "image/jpeg", "data": image_bytes},
-            ]
+
+        completion = client.chat.completions.create(
+            model="sonar-pro",
+            messages=[{"role": "user", "content": prompt}]
         )
 
-        return response.text
+        return completion.choices[0].message.content
     except Exception as e:
         return f"AI processing failed: {str(e)}"
 
-# ✅ Main view for uploading image and getting AI help
+
 def ChatForm(request):
     response = None
     img_obj = None
