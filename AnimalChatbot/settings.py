@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'chat',
+    'sarthiban.onrender.com',  # ← Add your domain here!
+    '.onrender.com',           # ← Allow all Render subdomains
 ]
 
 MIDDLEWARE = [
